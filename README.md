@@ -4,10 +4,9 @@
 
 **El cerebro a bordo que convierte un robot cuadrúpedo en una plataforma autónoma, abierta y lista para que cualquiera la programe.**
 
-<p align="center">
-  <img src="media/brainhub_frontal.jpg" width="48%" alt="BrainHub montado sobre el robot cuadrúpedo" />
-  <img src="media/brainhub_superior.jpg" width="48%" alt="Carcasa de BrainHub vista desde arriba" />
-</p>
+BrainHub es la plataforma desarrollada en la Universidad Politécnica de Cartagena que conecta el robot cuadrúpedo Unitree Go2 de la **Sala Reto-Robotics-Hub** con los equipos de estudiantes de Reto-UPCT. Reúne el software que se comunica con el robot, gestiona su navegación y da acceso a los equipos, de modo que cada nuevo reto pueda arrancar sin rehacer la solución desde cero.
+
+🌐 **Web oficial de la sala:** [reto-upct.github.io/reto-robotics-hub](https://reto-upct.github.io/reto-robotics-hub/)
 
 ---
 
@@ -15,28 +14,80 @@
 
 Un robot cuadrúpedo comercial sale de la caja como una máquina cerrada: camina, se equilibra y obedece a un mando. Nada más.
 
-BrainHub nace para romper esa barrera. Lo que buscamos es que un robot de última generación deje de ser un objeto de exposición y se convierta en una **plataforma de aprendizaje, investigación y divulgación** en la Universidad Politécnica de Cartagena. Que cualquier alumno o equipo pueda enviarle una misión, ver lo que ve y verlo moverse por sí solo, **sin tocar el robot y sin conocer sus entrañas**.
+BrainHub nace para romper esa barrera. Que un robot de última generación deje de ser un objeto de exposición y se convierta en una **plataforma de aprendizaje, investigación y divulgación**. Que cualquier alumno o equipo pueda enviarle una misión, ver lo que ve y verlo moverse por sí solo, **sin tocar el robot, sin sus credenciales y sin conocer sus entrañas**.
+
+<p align="center">
+  <img src="media/brainhub_frontal.jpg" width="48%" alt="BrainHub montado sobre el Go2" />
+  <img src="media/brainhub_superior.jpg" width="48%" alt="Carcasa de BrainHub vista desde arriba" />
+</p>
 
 ## Qué hemos construido
 
-BrainHub se ha diseñado y desarrollado desde cero, de la electrónica a la última línea de software.
+Diseñado y desarrollado desde cero, de la electrónica a la última línea de software.
 
-- **Un cerebro a bordo.** Un ordenador embarcado con capacidad para inteligencia artificial, red inalámbrica propia y alimentación integrada. El robot lleva todo lo que necesita encima.
-- **Una carcasa diseñada para el robot.** Diseño 3D, fabricación y montaje mecánico de la "mochila" azul que aloja toda la electrónica sin estorbar al movimiento del robot.
-- **Autonomía propia.** Mapeo, localización y un motor de navegación desarrollado por nosotros que lleva al robot a su destino esquivando obstáculos y personas en movimiento.
-- **Una plataforma, no un programa.** Al encender el robot, BrainHub arranca solo y levanta su propia red y una web de control. Los equipos acceden con su propio token y programan misiones mediante una API y un SDK documentados.
-- **Ingeniería con método.** Más de 200 programas de prueba entre simulación y ensayos reales hasta llegar a la versión actual.
+**Hardware a bordo.** Va montado sobre el Go2 en dos partes: una base fija y un módulo extraíble con carcasa impresa en 3D, que aloja el ordenador embarcado, la red inalámbrica propia y la alimentación, e incorpora raíles laterales para que los equipos fijen sus propios módulos.
 
-## En acción
+**Tres piezas de software:**
 
-Navegación autónoma en un aula de la UPCT: el robot traza su ruta, rodea los obstáculos y llega a su destino por sí mismo.
+| Pieza | Qué hace |
+|---|---|
+| **Núcleo de comunicación y servicios** | Mantiene la conexión con el robot y centraliza telemetría, cámara, LiDAR, mapas y órdenes de control. |
+| **Motor de navegación propio** | Planifica y ejecuta los desplazamientos, sigue los recorridos y gestiona obstáculos, paradas y cancelaciones. |
+| **Pasarela de acceso para equipos** | Comprueba identidad y permisos de cada equipo, gestiona el turno de control y registra toda la actividad. |
 
-▶️ **[Ver el vídeo de navegación autónoma](media/brainhub_navegacion_autonoma.mp4)**
+Esta separación permite que los equipos desarrollen sus retos sin modificar la navegación interna ni usar las credenciales del robot.
+
+## Navegación autónoma
+
+El robot no se limita a seguir una trayectoria: interpreta el entorno mientras avanza y modifica el recorrido para llegar a su destino.
+
+- **Replanificación en marcha.** Al acercarse a un obstáculo recalcula la trayectoria sin detenerse.
+- **Obstáculos y personas.** Evita obstáculos fijos y en movimiento, incluidas personas que se cruzan en su camino, y anticipa el conflicto cuando tiene espacio.
+- **Pasos estrechos y bloqueos.** Ajusta orientación y velocidad antes de entrar en un paso estrecho; si el camino está bloqueado busca una alternativa, y si no hay salida se detiene y vuelve a evaluar.
+- **Marcha natural.** Prioriza avanzar de frente, sin desplazamientos laterales ni de espaldas innecesarios, con maniobras cortas de recuperación cuando hacen falta.
+
+| En la sala | |
+|---|---|
+| **≈ 3 m** | distancia a la que detecta un bloqueo y empieza a buscar alternativa |
+| **≈ 18 cm** | margen a cada lado del cuerpo con el que cruzó un paso estrecho entre taburetes sin tocar nada |
+| **≈ 100.000** | ejecuciones en el banco de simulación (pasillos, obstáculos bajos, personas que cruzan, pasos estrechos, arranques bloqueados) |
+| **200+** | programas de prueba hasta llegar a la versión actual |
+
+### En acción
+
+▶️ **[Navegación autónoma en la sala](media/brainhub_navegacion_autonoma.mp4)**: el robot traza su ruta, rodea los obstáculos y llega a su destino por sí mismo.
+
+▶️ **[BrainHub y el Go2 (vídeo de la web oficial)](https://reto-upct.github.io/reto-robotics-hub/video/go2-brain.mp4)**
 
 <p align="center">
   <img src="media/brainhub_lateral.jpg" width="48%" alt="BrainHub en movimiento" />
   <img src="media/brainhub_trasera.jpg" width="48%" alt="BrainHub visto desde atrás" />
 </p>
+
+## Cómo trabajan los equipos con el robot
+
+**Web de control (`http://brainhub.local`).** Se ejecuta en el propio BrainHub y reúne en una sola interfaz todo lo necesario para operar el robot sin programar: mapa y posición, cámara en directo, fotos y vídeo, LiDAR y sensores, estado del sistema, destinos sobre el mapa, puntos con nombre, recorridos de varios puntos, vuelta al origen y parada en cualquier momento.
+
+**SDK de Python y API documentada con OpenAPI.** Las mismas capacidades desde código, para integrarlas en programas propios y combinarlas con la lógica y los sensores de cada reto. Python 3.8 o superior, sin librerías adicionales, o cualquier otro lenguaje a través de la API.
+
+Lo que puede hacer un equipo:
+
+- Consultar el estado del robot: posición, velocidad, batería y modo.
+- Usar la cámara: imagen en directo, fotos y secuencias.
+- Recibir datos del LiDAR y eventos en directo (inicio y fin de misión, obstáculos, avisos).
+- Mover el robot: ir a un punto, girar, recorrer rutas de hasta 20 puntos y volver al inicio.
+- Comprobar si un punto es alcanzable sin mover el robot.
+
+**Seguridad por diseño:**
+
+- Cada equipo tiene su propio token, con su rol y sus permisos. Sin token no se mueve el robot.
+- Solo un equipo controla el robot a la vez. Si su programa deja de responder, el turno caduca y el robot se detiene.
+- Parar y cancelar están siempre disponibles para cualquiera.
+- Límites de velocidad, de zona del mapa y de puntos por ruta para cada equipo.
+- Todas las órdenes quedan registradas.
+- Los módulos de los equipos se validan primero en simulación y solo después en el robot real, bajo supervisión.
+
+> El SDK, la especificación OpenAPI, la guía para equipos y los ejemplos se descargan desde la web local de la sala. El núcleo, el motor de navegación y la integración con el robot se mantienen en privado.
 
 ## Demostraciones públicas
 
@@ -53,10 +104,8 @@ Navegación autónoma en un aula de la UPCT: el robot traza su ruta, rodea los o
 
 ## Hacia dónde vamos
 
-Misiones cada vez más largas y autónomas, interacción por voz y visión, y un robot capaz de ayudar a quien se cruce en su camino por la universidad y luego retomar su tarea.
+Misiones cada vez más largas y autónomas, interacción por voz y visión, la llegada de robots humanoides a la sala y un robot capaz de ayudar a quien se cruce en su camino por la universidad y luego retomar su tarea.
 
 ---
 
-Proyecto desarrollado por **Jaime Sánchez Ardil** dentro de la *Beca de formación en Robótica Humanoide* de la Universidad Politécnica de Cartagena.
-
-> Este repositorio es un escaparate del proyecto. El código fuente de BrainHub no es público.
+Proyecto desarrollado por **Jaime Sánchez Ardil**, responsable de la Sala Reto-Robotics-Hub junto a Lucía López Martínez, dentro de la *Beca de formación en Robótica Humanoide* de la Universidad Politécnica de Cartagena. Actividad de la sala patrocinada por la Fundación Séneca – Agencia de Ciencia y Tecnología de la Región de Murcia (Programa Regional de Cultura Científica e Innovadora 2026).
