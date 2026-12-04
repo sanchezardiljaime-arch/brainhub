@@ -1,5 +1,7 @@
 # BrainHub
 
+![BrainHub](media/brainhub_portada.png)
+
 **El cerebro a bordo que convierte un robot cuadrúpedo en una plataforma autónoma, abierta y lista para que cualquiera la programe.**
 
 <p align="center">
