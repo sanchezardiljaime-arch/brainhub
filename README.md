@@ -108,4 +108,4 @@ Misiones cada vez más largas y autónomas, interacción por voz y visión, la l
 
 ---
 
-Proyecto desarrollado por **Jaime Sánchez Ardil**, responsable de la Sala Reto-Robotics-Hub junto a Lucía López Martínez, dentro de la *Beca de formación en Robótica Humanoide* de la Universidad Politécnica de Cartagena. Actividad de la sala patrocinada por la Fundación Séneca – Agencia de Ciencia y Tecnología de la Región de Murcia (Programa Regional de Cultura Científica e Innovadora 2026).
+Proyecto desarrollado por **Jaime Sánchez Ardil** dentro de la *Beca de formación en Robótica Humanoide* de la Universidad Politécnica de Cartagena. Actividad de la sala patrocinada por la Fundación Séneca – Agencia de Ciencia y Tecnología de la Región de Murcia (Programa Regional de Cultura Científica e Innovadora 2026).
